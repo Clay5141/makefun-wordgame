@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Bones — rebuild the word from its skeleton</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="Word Bones word game">
+
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME WITH A TWIST</p>
+    <h1>WORD BONES</h1>
+    <p class="tagline">Somebody stole every vowel. Rebuild the word<br>from the consonant skeleton that is left.</p>
+    <div class="bones-demo" aria-hidden="true">
+      <span class="tile bone">S</span><span class="tile gap">·</span><span class="tile bone">T</span><span class="tile bone">R</span><span class="tile gap">·</span><span class="tile bone">W</span><span class="tile bone">B</span><span class="tile gap">·</span><span class="tile bone">R</span><span class="tile gap">·</span>
+      <span class="demo-word">= STRAWBERRY</span>
+    </div>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Read the clue</b> and the skeleton — the word with all its vowels stolen.</li>
+        <li><b>Type the whole word</b> and press Enter. You get 6 guesses per round.</li>
+        <li><b>Read the bones:</b> <span class="sw green">green</span> = right letter, right spot;
+          <span class="sw amber">amber</span> = letter is in the word, wrong spot;
+          <span class="sw grey">grey</span> = not in the word at all.</li>
+        <li><b>6 rounds.</b> Fewer guesses = more points. A perfect round is 100.</li>
+      </ol>
+      <p class="controls"><b>Controls:</b> type letters on your keyboard, <b>Backspace</b> to erase,
+        <b>Enter</b> to guess — or click the on-screen keys. Mouse works for every button.</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶ &nbsp;START DIGGING</button>
+    <p id="best-line" class="best">Best score: 0 / 600</p>
+  </section>
+
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <span id="hud-round">ROUND 1 / 6</span>
+      <span id="hud-score">SCORE 0</span>
+      <span id="hud-guesses">GUESSES LEFT 6</span>
+    </header>
+    <div class="clue-box">
+      <p class="clue-label">CLUE</p>
+      <p id="clue-text"></p>
+    </div>
+    <div class="skeleton-box">
+      <p class="skeleton-label">THE BONES — VOWELS STOLEN (<span id="word-len"></span> LETTERS)</p>
+      <div id="skeleton" class="tiles"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="message" class="message" role="status">&nbsp;</p>
+    <div id="keyboard" class="keyboard"></div>
+    <div class="play-foot">
+      <button id="btn-giveup" class="small-btn">Give up this round</button>
+      <button id="btn-quit" class="small-btn">Quit to title</button>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">DIG COMPLETE</p>
+    <h1 id="end-title">BONE COLLECTOR</h1>
+    <p id="end-score" class="end-score">0 / 600</p>
+    <p id="end-blurb" class="tagline"></p>
+    <div id="recap" class="recap"></div>
+    <button id="btn-again" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+    <p class="best" id="end-best"></p>
+  </section>
+
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

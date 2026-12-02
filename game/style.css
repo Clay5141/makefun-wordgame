@@ -1,0 +1,99 @@
+/* Word Bones — flat bone-white on ink, big readable tiles. No web fonts, no images. */
+:root {
+  --ink: #1c1917;
+  --paper: #f5efe4;
+  --bone: #fffdf6;
+  --bone-line: #d6cdb8;
+  --accent: #b45309;
+  --green: #15803d;
+  --green-bg: #bbf7d0;
+  --amber: #b45309;
+  --amber-bg: #fde68a;
+  --grey: #57534e;
+  --grey-bg: #d6d3d1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--ink); }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+  display: flex; justify-content: center;
+}
+#app {
+  width: 100%; max-width: 920px; min-height: 100vh;
+  background: var(--paper);
+  padding: 24px 36px 28px;
+}
+.screen.hidden { display: none; }
+.kicker { letter-spacing: .35em; font-size: 13px; color: var(--accent); margin: 6px 0 0; font-family: Verdana, sans-serif; }
+h1 { font-size: 64px; line-height: 1; margin: 10px 0 8px; letter-spacing: .02em; }
+h2 { font-size: 18px; letter-spacing: .2em; margin: 0 0 10px; font-family: Verdana, sans-serif; }
+.tagline { font-size: 20px; line-height: 1.45; margin: 0 0 18px; }
+.bones-demo { display: flex; align-items: center; gap: 6px; margin: 4px 0 22px; flex-wrap: wrap; }
+.demo-word { font-family: Verdana, sans-serif; font-size: 15px; font-weight: bold; margin-left: 8px; color: var(--green); }
+.tiles { display: flex; gap: 6px; flex-wrap: wrap; }
+.tile {
+  width: 46px; height: 54px; display: inline-flex; align-items: center; justify-content: center;
+  font-family: Verdana, sans-serif; font-size: 26px; font-weight: bold;
+  background: var(--bone); border: 2px solid var(--bone-line); border-radius: 6px;
+}
+.tile.bone { color: var(--ink); }
+.tile.gap { color: #a8a29e; background: #e7e5e4; border-style: dashed; }
+.tile.green { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.tile.amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+.tile.grey { background: var(--grey-bg); border-color: var(--grey); color: var(--grey); }
+.tile.current { border-color: var(--accent); box-shadow: 0 0 0 2px #fde68a; }
+.howto {
+  border: 2px solid var(--bone-line); border-radius: 10px; background: var(--bone);
+  padding: 18px 22px; margin-bottom: 24px;
+}
+.howto ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; }
+.howto li { margin-bottom: 6px; }
+.controls { font-size: 15px; line-height: 1.5; margin: 12px 0 0; border-top: 1px solid var(--bone-line); padding-top: 12px; }
+.sw { padding: 1px 7px; border-radius: 4px; font-weight: bold; font-family: Verdana, sans-serif; font-size: 13px; }
+.sw.green { background: var(--green-bg); color: var(--green); }
+.sw.amber { background: var(--amber-bg); color: var(--amber); }
+.sw.grey { background: var(--grey-bg); color: var(--grey); }
+.big-btn {
+  font-family: Verdana, sans-serif; font-size: 20px; font-weight: bold; letter-spacing: .05em;
+  background: var(--accent); color: #fff; border: none; border-radius: 10px;
+  padding: 16px 34px; cursor: pointer;
+}
+.big-btn:hover { background: #92400e; }
+.small-btn {
+  font-family: Verdana, sans-serif; font-size: 13px;
+  background: var(--bone); border: 2px solid var(--bone-line); border-radius: 8px;
+  padding: 8px 14px; cursor: pointer;
+}
+.small-btn:hover { border-color: var(--accent); }
+.best { font-family: Verdana, sans-serif; font-size: 14px; color: var(--grey); margin-top: 16px; }
+.hud {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-family: Verdana, sans-serif; font-size: 15px; font-weight: bold;
+  border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 16px;
+}
+.clue-box { background: var(--bone); border: 2px solid var(--bone-line); border-radius: 10px; padding: 12px 18px; margin-bottom: 14px; }
+.clue-label, .skeleton-label { font-family: Verdana, sans-serif; font-size: 12px; letter-spacing: .25em; color: var(--accent); margin: 0 0 4px; }
+#clue-text { font-size: 22px; margin: 0; font-style: italic; }
+.skeleton-box { margin-bottom: 16px; }
+.grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.grid .row { display: flex; gap: 6px; }
+.grid .tile { width: 42px; height: 46px; font-size: 24px; }
+.grid .tile.empty { background: transparent; border-color: #d6d3d1; }
+.message { font-family: Verdana, sans-serif; font-size: 15px; min-height: 22px; margin: 4px 0 12px; color: var(--accent); font-weight: bold; }
+.keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-bottom: 16px; }
+.kb-row { display: flex; gap: 5px; }
+.key {
+  font-family: Verdana, sans-serif; font-size: 15px; font-weight: bold;
+  min-width: 40px; height: 46px; padding: 0 10px;
+  background: var(--bone); border: 2px solid var(--bone-line); border-radius: 6px; cursor: pointer;
+}
+.key.wide { min-width: 66px; font-size: 13px; }
+.key.green { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.key.amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+.key.grey { background: var(--grey-bg); border-color: var(--grey); color: var(--grey); }
+.play-foot { display: flex; gap: 10px; justify-content: center; }
+.end-score { font-family: Verdana, sans-serif; font-size: 56px; font-weight: bold; margin: 8px 0; color: var(--accent); }
+.recap { border: 2px solid var(--bone-line); border-radius: 10px; background: var(--bone); padding: 14px 20px; margin: 0 0 22px; font-family: Verdana, sans-serif; font-size: 15px; line-height: 1.7; }
+.recap .ok { color: var(--green); font-weight: bold; }
+.recap .miss { color: #b91c1c; font-weight: bold; }
